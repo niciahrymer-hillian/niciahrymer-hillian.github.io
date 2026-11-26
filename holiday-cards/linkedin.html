@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkedIn Holiday Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Special+Elite&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and hushed: one lovely object per screen
+   IDEA a real mailed holiday card: envelope, stamp, postmark, wax seal, folded card
+   PICTURE the envelope, then the card itself, drawn large in the centre
+   COLOUR per theme: burgundy and periwinkle / kraft and forest / forest and sage graph paper
+   TYPE Great Vibes + Yeseva One display, Special Elite postal type, Caveat and Lora for messages
+   LAYOUT one centred object; spread card on wide screens, single page on phones */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:16px/1.5 Lora,Georgia,serif;overflow:hidden;background:var(--scene);color:var(--ink)}
+.t-family{--scene:radial-gradient(120% 90% at 50% 20%,#3b3f8f,#1d1f4d 70%);--ink:#f6ecdc;--env:#8b1e2e;--env-dark:#6c1623;--env-flap:#7c1a29;--env-ink:#f7ead6;--paper:#fbf6ec;--paper-ink:#2c2650;--pill:#f6ecdc;--pill-ink:#2c2a66;--fs:6.9cqw;--msgfont:Caveat,cursive}
+.t-close{--scene:radial-gradient(120% 90% at 50% 20%,#6a2231,#2a0c14 75%);--ink:#f6ecdc;--env:#ece0c4;--env-dark:#d9c8a4;--env-flap:#e2d4b3;--env-ink:#7a1d2b;--paper:#fbf6ec;--paper-ink:#3a1c24;--pill:#f6ecdc;--pill-ink:#7a1d2b;--fs:6.7cqw;--msgfont:Caveat,cursive}
+.t-close .greet{font-weight:500}
+.t-business{--scene:radial-gradient(120% 90% at 50% 20%,#2c5138,#152a1c 75%);--ink:#f3ead6;--env:#e7d9b9;--env-dark:#d4c29c;--env-flap:#ddcca8;--env-ink:#22432c;--paper:#fbf6ea;--paper-ink:#1f3324;--pill:#f3ead6;--pill-ink:#22432c;--fs:5.5cqw;--msgfont:Lora,Georgia,serif}
+.t-linkedin{--scene:radial-gradient(120% 90% at 50% 20%,#f6f2e8,#e2dccd 80%);--ink:#1b3a24;--env:#1f4a2e;--env-dark:#173a23;--env-flap:#1b4129;--env-ink:#eef3e4;--paper:#fbfaf4;--paper-ink:#173020;--pill:#1b3a24;--pill-ink:#eef3e4;--fs:5.6cqw;--msgfont:Lora,Georgia,serif}
+.scene{position:relative;height:100%;overflow:hidden}
+.stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1400px}
+.envwrap{animation:pop 1s cubic-bezier(.2,1.5,.4,1) both}
+.envwrap.gone{animation:drop 1s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes pop{0%{transform:translateY(40vh) scale(.3) rotate(-8deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes drop{to{transform:translateY(80vh) rotate(7deg);opacity:0}}
+.env{--w:min(440px,90vw);width:var(--w);height:calc(var(--w)*.68);position:relative;cursor:pointer;container-type:inline-size;outline:none;transition:transform .25s}
+.env:not(.flipping):not(.showback):hover{transform:translateY(-6px) rotate(-1deg)}
+.env:focus-visible .front{box-shadow:0 0 0 4px var(--pill),0 30px 50px -20px rgba(0,0,0,.55)}
+.env.flipping{animation:flip .7s ease-in-out}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0) translateY(-14px)}100%{transform:scaleX(1)}}
+.face{position:absolute;inset:0;border-radius:6px}
+.front{background:var(--env);color:var(--env-ink);box-shadow:0 30px 50px -20px rgba(0,0,0,.55);overflow:hidden}
+.airmail .front::before{content:"";position:absolute;inset:0;border:2.2cqw solid transparent;border-image:repeating-linear-gradient(45deg,#c0352f 0 12px,#fbf4e6 12px 22px,#2a4c8c 22px 34px,#fbf4e6 34px 44px) 22;opacity:.9;pointer-events:none}
+.stamp{position:absolute;top:6cqw;right:6cqw;width:16cqw;transform:rotate(3deg)}
+.postmark{position:absolute;top:5cqw;right:17cqw;width:22cqw;opacity:.55}
+.script{position:absolute;left:0;right:0;top:40%;text-align:center;font:12.5cqw/1 "Great Vibes",cursive;margin:0}
+.addr{position:absolute;left:8cqw;bottom:8cqw;font:max(13px,3.6cqw)/1.6 "Special Elite",monospace}
+.addr span{display:block}
+.back{display:none;perspective:900px;box-shadow:0 30px 50px -20px rgba(0,0,0,.55)}
+.showback .front{display:none}
+.showback .back{display:block}
+.liner{position:absolute;inset:0;border-radius:6px;background:var(--liner)}
+.cardwrap{position:absolute;inset:0;z-index:2;clip-path:inset(0 0 3px 0)}
+.open .cardwrap{clip-path:inset(-500% -60% 3px -60%)}
+.pocket{position:absolute;inset:-1px;z-index:3;width:100%;height:100%;pointer-events:none;border-radius:6px}
+.flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;transform-style:preserve-3d;transition:transform .7s ease,z-index 0s .35s;z-index:4}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.flap>div{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fo{background:var(--env-flap)}
+.fi{background:var(--liner);transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,50% 0)!important}
+.seal{position:absolute;left:50%;bottom:-9%;width:17%;translate:-50% 0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card{position:absolute;width:var(--cw);height:var(--ch);left:50%;top:6%;transform-origin:top center;transform:translateX(-50%) scale(var(--s));transition:transform 1.1s cubic-bezier(.3,.8,.3,1);perspective:1800px;outline:none}
+.env.slid{transform:translateY(calc(var(--slide) * .45));transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}
+.slid .card{transform:translateX(-50%) translateY(calc(var(--slide) * -1)) scale(var(--s))}
+.card.free{left:50%;top:50%;margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);transform:none;transition:transform 1s cubic-bezier(.3,.8,.3,1);z-index:5}
+.card.free.ready{cursor:pointer}
+.card.free.ready .cover{animation:nudge 2.6s ease-in-out 1s infinite}
+@keyframes nudge{0%,80%,100%{transform:none}88%{transform:rotateY(-14deg)}}
+.card.opened.spread{transform:translateX(calc(var(--cw) / 2))}
+.card:focus-visible .cf{box-shadow:0 0 0 4px var(--pill)}
+.inside,.cf,.cb{position:absolute;inset:0;border-radius:4px;overflow:hidden}
+.free .inside,.free .cf{box-shadow:0 28px 50px -18px rgba(0,0,0,.55)}
+.inside{background:var(--paper);color:var(--paper-ink);container-type:inline-size;padding:10% 9% 8%;display:flex;flex-direction:column}
+.cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.45,.05,.2,1),opacity .5s;z-index:2}
+.cf,.cb{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf svg,.cb svg{display:block;width:100%;height:100%}
+.cb{transform:rotateY(180deg);background:var(--liner)}
+.opened .cover{transform:rotateY(-178deg)!important;animation:none!important}
+.opened.narrow .cover{opacity:0;transition:transform 1.3s cubic-bezier(.45,.05,.2,1),opacity .5s .9s}
+.greet{font:calc(var(--fs) * 1.15)/1.25 var(--msgfont);margin:0 0 .6em;font-weight:600}
+.t-family .greet{font-weight:500}
+.msg p{font:var(--fs)/1.42 var(--msgfont);margin:0 0 .55em}
+.sign{margin-top:auto;font:500 6.6cqw/1.25 Caveat,"Snell Roundhand","Segoe Script",cursive}
+.sign b{display:block;font:400 11.5cqw/1.15 "Great Vibes","Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script",cursive;color:var(--accent,inherit)}
+.sign small{display:block;font:max(13px,3.6cqw)/1.4 "Special Elite",monospace;opacity:.75}
+.flake{position:absolute;right:5cqw;bottom:5cqw;width:16cqw;opacity:.12}
+.hint{position:absolute;left:50%;bottom:max(4vh,18px);translate:-50% 0;background:var(--pill);color:var(--pill-ink);font:600 15px/1 Lora,serif;padding:13px 20px;border-radius:99px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:opacity .4s;white-space:nowrap;z-index:20;animation:breathe 2.2s ease-in-out infinite}
+.hint.hide{opacity:0}
+@keyframes breathe{50%{scale:1.05}}
+.replay{position:absolute;left:50%;bottom:max(4vh,18px);translate:-50% 0;z-index:20;min-height:44px;padding:0 22px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Lora,serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s}
+.replay.show{opacity:.85;pointer-events:auto}
+.replay:hover,.replay:focus-visible{opacity:1;background:var(--ink);color:var(--pill-ink)}
+.t-linkedin .replay:hover{color:#eef3e4}
+canvas.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="stage" id="stage">
+    <div class="envwrap" id="envwrap">
+      <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+        <div class="face front">
+          <svg class="postmark" id="postmark" viewBox="0 0 100 100" aria-hidden="true"></svg>
+          <svg class="stamp" id="stamp" viewBox="0 0 80 96" aria-hidden="true"></svg>
+          <p class="script">Happy Holidays</p>
+          <div class="addr"><span id="toLine"></span><span id="fromLine"></span></div>
+        </div>
+        <div class="face back">
+          <div class="liner"></div>
+          <div class="cardwrap" id="cardwrap">
+            <div class="card" id="card" role="button" tabindex="-1" aria-label="Open the card">
+              <div class="inside">
+                <p class="greet" id="greet"></p>
+                <div class="msg" id="msg"></div>
+                <div class="sign" id="sign"></div>
+                <svg class="flake" viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="5" stroke-linecap="round" id="flakeG"></g></svg>
+              </div>
+              <div class="cover">
+                <div class="cf" id="coverArt"></div>
+                <div class="cb" id="coverBack"></div>
+              </div>
+            </div>
+          </div>
+          <svg class="pocket" viewBox="0 0 100 68" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 L9 27 L0 68Z" fill="var(--env-dark)"/>
+            <path d="M100 0 L91 27 L100 68Z" fill="var(--env-dark)"/>
+            <path d="M0 27 H100 V68 H0Z" fill="var(--env)"/>
+            <path d="M0 27 H100" stroke="#000" stroke-opacity=".12" stroke-width=".5" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="flap">
+            <div class="fo"></div>
+            <div class="fi"></div>
+            <svg class="seal" id="seal" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hint" id="hint">Tap the envelope to open</div>
+  <button class="replay" id="replay" type="button">Open it again</button>
+</main>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<script>
+{
+const THEME = "linkedin";
+let seed = 11;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const flakeLines = (r, w) => { let o = ""; for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, x = Math.cos(a) * r, y = Math.sin(a) * r, bx = Math.cos(a) * r * .55, by = Math.sin(a) * r * .55; o += `<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; for (const d of [-.6, .6]) o += `<line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${(bx + Math.cos(a + d) * r * .3).toFixed(1)}" y2="${(by + Math.sin(a + d) * r * .3).toFixed(1)}"/>`; } return o; };
+
+function barTree(labels, colors, y0, ink) {
+  const ws = [64, 104, 144, 184, 222, 258], h = 29, gap = 5;
+  let o = `<polygon points="${star(150, y0 - 17, 13, 5.5)}" fill="#e3b448"/>`;
+  labels.forEach((l, i) => {
+    const w = ws[i], y = y0 + i * (h + gap);
+    o += `<rect x="${150 - w / 2}" y="${y}" width="${w}" height="${h}" rx="3" fill="${colors[i]}"/>`;
+    o += `<text x="150" y="${y + 19.5}" text-anchor="middle" font-family="Lora" font-weight="600" font-size="13" fill="${ink}">${esc(l)}</text>`;
+  });
+  const yb = y0 + 6 * (h + gap) - gap;
+  return o + `<rect x="138" y="${yb}" width="24" height="16" fill="#7a5233"/>`;
+}
+function star(cx, cy, R, r) { let p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; p.push((cx + Math.cos(a) * q).toFixed(1) + "," + (cy + Math.sin(a) * q).toFixed(1)); } return p.join(" "); }
+
+function gondola(x, y) {
+  return `<g transform="translate(${x},${y.toFixed(1)})"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8e6f6" stroke-width="2"/><rect x="-6" y="-3" width="12" height="5" rx="2" fill="#262857"/><path d="M-19 14 H19 L16 20 H-16Z" fill="#a52430"/><rect x="-18" y="20" width="36" height="30" rx="5" fill="#c8323c"/><rect x="3" y="20" width="15" height="30" rx="4" fill="#a52430"/><rect x="-14" y="25" width="12" height="11" rx="2" fill="#f6eedd"/><rect x="3" y="25" width="11" height="11" rx="2" fill="#e5d8c0"/><rect x="-18" y="41" width="36" height="4" fill="#f6eedd" opacity=".85"/></g>`;
+}
+function peak(cx, top, base, w, lit, shade) {
+  return `<polygon points="${cx - w},${base} ${cx},${top} ${cx + 4},${base}" fill="${lit}"/><polygon points="${cx},${top} ${cx + w},${base} ${cx + 4},${base}" fill="${shade}"/>`;
+}
+function pine(x, base, h, c) {
+  return `<polygon points="${x - h * .34},${base} ${x},${base - h} ${x + h * .34},${base}" fill="${c}"/><polygon points="${x - h * .26},${base - h * .38} ${x},${base - h} ${x + h * .26},${base - h * .38}" fill="${c}" opacity=".7"/>`;
+}
+
+function familyCover(by) {
+  const cab = (x, a, b) => a + (b - a) * (x + 10) / 320;
+  let dots = ""; for (let i = 0; i < 46; i++) dots += `<circle cx="${(rnd() * 300).toFixed(1)}" cy="${(rnd() * 300).toFixed(1)}" r="${(.7 + rnd() * 1.7).toFixed(1)}" fill="#fff" opacity="${(.35 + rnd() * .5).toFixed(2)}"/>`;
+  return `<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d4294"/><stop offset="1" stop-color="#7378c8"/></linearGradient></defs>
+  <rect width="300" height="420" fill="url(#sky)"/>${dots}
+  <line x1="-10" y1="112" x2="310" y2="46" stroke="#e8e6f6" stroke-width="1.6"/><line x1="-10" y1="120" x2="310" y2="54" stroke="#e8e6f6" stroke-width="1" opacity=".6"/>
+  ${gondola(72, cab(72, 112, 46))}${gondola(222, cab(222, 112, 46))}
+  <g stroke="#f7efe1" stroke-width="1.6" stroke-linecap="round" opacity=".8" transform="translate(48,214) scale(.16)">${flakeLines(50)}</g>
+  <g stroke="#f7efe1" stroke-width="1.6" stroke-linecap="round" opacity=".8" transform="translate(252,214) scale(.16)">${flakeLines(50)}</g>
+  <text x="150" y="196" text-anchor="middle" font-family="Great Vibes" font-size="62" fill="#f7efe1">Happy</text>
+  <text x="150" y="246" text-anchor="middle" font-family="Yeseva One" font-size="46" fill="#f7efe1">Holidays</text>
+  <text x="150" y="274" text-anchor="middle" font-family="Special Elite" font-size="13" fill="#e1e2f7">${esc(by)}</text>
+  <polygon points="0,338 40,312 82,326 130,290 172,318 222,296 262,314 300,300 300,420 0,420" fill="#a3aadf"/>
+  ${peak(70, 304, 420, 110, "#ffffff", "#c4cbef")}${peak(232, 296, 420, 118, "#f7f8fe", "#bcc4ec")}${peak(150, 336, 420, 92, "#ffffff", "#cdd3f2")}
+  <path d="M0 392 Q150 364 300 388 V420 H0Z" fill="#f4f6fc"/>
+  ${pine(22, 408, 44, "#24485a")}${pine(44, 412, 30, "#2f5a6b")}${pine(264, 404, 50, "#24485a")}${pine(287, 412, 32, "#2f5a6b")}${pine(122, 414, 24, "#2f5a6b")}
+  <rect x="10" y="10" width="280" height="400" rx="3" fill="none" stroke="#f7efe1" stroke-opacity=".55" stroke-dasharray="2 4"/>
+  </svg>`;
+}
+function businessCover() {
+  return `<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#f1e7d2"/>
+  <rect x="5" y="5" width="290" height="410" fill="none" stroke="#cdb88f" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
+  <rect x="16" y="16" width="268" height="388" rx="3" fill="#22432c"/>
+  <text x="150" y="64" text-anchor="middle" font-family="Yeseva One" font-size="25" fill="#f3ead6">The Year in Gratitude</text>
+  <text x="150" y="88" text-anchor="middle" font-family="Special Elite" font-size="13" fill="#b9cfa6">Holiday report, 2026</text>
+  ${barTree(["Joy", "Learning", "Growth", "Partnership", "Community", "Gratitude"], ["#e6d79a", "#c9dc8f", "#a9cf93", "#8fbf86", "#b6d6a4", "#d7e6b8"], 128, "#16301d")}
+  <text x="150" y="378" text-anchor="middle" font-family="Special Elite" font-size="15" fill="#f3ead6">Total: 100% gratitude</text>
+  </svg>`;
+}
+function linkedinCover() {
+  let grid = ""; for (let x = 20; x < 300; x += 20) grid += `<line x1="${x}" y1="0" x2="${x}" y2="420"/>`; for (let y = 20; y < 420; y += 20) grid += `<line x1="0" y1="${y}" x2="300" y2="${y}"/>`;
+  return `<svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#1b3a24"/><g stroke="#2b5638" stroke-width=".7">${grid}</g>
+  <text x="150" y="62" text-anchor="middle" font-family="Yeseva One" font-size="28" fill="#eef3e4">My 2026 Breakdown</text>
+  <text x="150" y="87" text-anchor="middle" font-family="Lora" font-size="13" fill="#b9d3a4">Happy holidays from Niciah Rymer-Hillian</text>
+  ${barTree(["Joy", "Building", "Learning", "Connections", "Growth", "Gratitude"], ["#f0e39c", "#cfe38f", "#9fd08f", "#7fbf88", "#aed79c", "#dcebb8"], 128, "#15301c")}
+  <text x="150" y="378" text-anchor="middle" font-family="Lora" font-style="italic" font-size="15" fill="#eef3e4">100% gratitude for this network</text>
+  </svg>`;
+}
+
+const stampArt = {
+  close: null,
+  family: `<path d="M8 74 L30 44 L44 60 L54 48 L72 74Z" fill="#fff"/><path d="M30 44 L44 74 L8 74Z" fill="#dfe3f7"/><line x1="4" y1="30" x2="76" y2="18" stroke="#fff" stroke-width="1.4"/><g transform="translate(40,25) scale(.55)"><line x1="0" y1="0" x2="0" y2="14" stroke="#fff" stroke-width="2"/><rect x="-18" y="18" width="36" height="28" rx="5" fill="#c8323c"/><rect x="-13" y="23" width="26" height="9" rx="2" fill="#f6eedd"/></g>`,
+  business: `<polygon points="${star(40, 22, 7, 3)}" fill="#e3b448"/><rect x="30" y="31" width="20" height="9" rx="1.5" fill="#c9dc8f"/><rect x="24" y="42" width="32" height="9" rx="1.5" fill="#a9cf93"/><rect x="18" y="53" width="44" height="9" rx="1.5" fill="#d7e6b8"/><rect x="36" y="63" width="8" height="7" fill="#7a5233"/>`,
+  linkedin: `<polygon points="${star(40, 22, 7, 3)}" fill="#e3b448"/><rect x="30" y="31" width="20" height="9" rx="1.5" fill="#cfe38f"/><rect x="24" y="42" width="32" height="9" rx="1.5" fill="#9fd08f"/><rect x="18" y="53" width="44" height="9" rx="1.5" fill="#dcebb8"/><rect x="36" y="63" width="8" height="7" fill="#7a5233"/>`
+};
+const stampBg = { close: "#5a5fb4", family: "#5a5fb4", business: "#22432c", linkedin: "#2b5638" };
+
+const T = {
+  close: {
+    cls: "t-close airmail", cover: () => familyCover("with warm wishes from Nicole"), defaultName: "Dear Friend", to: n => "To: " + n, from: "From: Nicole", greet: n => `Dear ${n},`,
+    msg: ["As the holidays arrive, I want to take a moment to thank you.", "Through the years you have offered friendship, honest advice, introductions, and encouragement whenever I needed it. That has meant the world to me.", "Wishing you and your loved ones a warm, restful season and a joyful new year."],
+    signoff: "With gratitude and warm wishes,", name: "Nicole", extra: "",
+    liner: `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="#bfdcec"/><g stroke="#fff" stroke-width="1.4" stroke-linecap="round" transform="translate(12,12)">${flakeLines(8)}</g><g stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8" transform="translate(33,32)">${flakeLines(5)}</g></svg>`,
+    seal: "#a3242a", sealInk: "#6f1419", postmark: "#7a1d2b", snow: "#ffffff"
+  },
+  family: {
+    cls: "t-family airmail", cover: () => familyCover("with love from the Rymer Family"), defaultName: "Family", to: n => "To: " + n, from: "From: The Rymer Family", greet: n => `Dear ${n},`,
+    msg: ["Wishing you a holiday season full of warm kitchens, long talks, and plenty of laughter.", "This year brought big changes and brand new beginnings, and we are so grateful to have all of you in our corner.", "Here is to cozy days now and a bright new year ahead."],
+    signoff: "With love,", name: "The Rymer Family", extra: "",
+    liner: `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="#bfdcec"/><g stroke="#fff" stroke-width="1.4" stroke-linecap="round" transform="translate(12,12)">${flakeLines(8)}</g><g stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8" transform="translate(33,32)">${flakeLines(5)}</g></svg>`,
+    seal: "#c9a045", sealInk: "#8e6c22", postmark: "#f7ead6", snow: "#ffffff"
+  },
+  business: {
+    cls: "t-business airmail", cover: businessCover, defaultName: "Friend and Colleague", to: n => "To: " + n, from: "From: Niciah Rymer-Hillian", greet: n => `Dear ${n},`,
+    msg: ["As this year wraps up, I want to thank you for the conversations, introductions, and encouragement that shaped my 2026.", "Your support has meant so much as I grow and build toward what comes next.", "Wishing you a restful holiday season and a prosperous new year."],
+    signoff: "Warmly,", name: "Niciah Rymer-Hillian", extra: "",
+    liner: `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" fill="#22432c"/><polygon points="9,4 13,13 5,13" fill="#3d6b49"/><rect x="8" y="13" width="2" height="3" fill="#3d6b49"/><polygon points="27,22 31,31 23,31" fill="#3d6b49"/><rect x="26" y="31" width="2" height="3" fill="#3d6b49"/></svg>`,
+    seal: "#a3242a", sealInk: "#6f1419", postmark: "#22432c", snow: "#ffffff"
+  },
+  linkedin: {
+    cls: "t-linkedin", cover: linkedinCover, defaultName: "My LinkedIn Network", to: n => "To: " + n, from: "From: Niciah Rymer-Hillian", greet: () => "Happy holidays, everyone!",
+    msg: ["2026 was a year of learning, building, and leaning on community.", "To everyone who shared advice, made an introduction, or cheered me on: thank you. You are a big part of my breakdown.", "Wishing you rest, joy, and a bright 2027."],
+    signoff: "With gratitude,", name: "Niciah Rymer-Hillian", extra: "linkedin.com/in/niciah-rh",
+    liner: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#e3ecd6"/><path d="M20 0V20H0" fill="none" stroke="#b9cfa6" stroke-width="1"/></svg>`,
+    seal: "#e3b448", sealInk: "#a57d1e", postmark: "#eef3e4", snow: "#dfe9d0"
+  }
+}[THEME];
+
+const $ = id => document.getElementById(id);
+document.body.className = T.cls;
+const linerUrl = `url("data:image/svg+xml,${encodeURIComponent(T.liner)}")`;
+document.documentElement.style.setProperty("--liner", linerUrl);
+
+$("coverArt").innerHTML = T.cover();
+stampArt.close = stampArt.family;
+$("stamp").innerHTML = `<rect x="3" y="3" width="74" height="90" fill="#fbf4e6" stroke="var(--env)" stroke-width="5" stroke-dasharray="0 6.2" stroke-linecap="round"/><rect x="9" y="9" width="62" height="72" fill="${stampBg[THEME]}"/>${stampArt[THEME]}<text x="40" y="90" text-anchor="middle" font-family="Special Elite" font-size="9" fill="#5a4a3a">2026</text>`;
+$("postmark").innerHTML = `<g fill="none" stroke="${T.postmark}" stroke-width="2.2"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="22"/></g><path id="pm" d="M50 24 a26 26 0 1 1 -0.1 0" fill="none"/><text font-family="Special Elite" font-size="8.4" fill="${T.postmark}" letter-spacing="1"><textPath href="#pm">HOLIDAY MAIL * DEC 2026 * HOLIDAY MAIL *</textPath></text><text x="50" y="54" text-anchor="middle" font-family="Special Elite" font-size="10" fill="${T.postmark}">2026</text><g stroke="${T.postmark}" stroke-width="2" fill="none" transform="translate(-80,0)"><path d="M0 40 q10 -6 20 0 t20 0 t20 0"/><path d="M0 50 q10 -6 20 0 t20 0 t20 0"/><path d="M0 60 q10 -6 20 0 t20 0 t20 0"/></g>`;
+$("postmark").setAttribute("viewBox", "-82 0 182 100");
+$("postmark").style.width = "38cqw";
+$("seal").innerHTML = `<polygon points="${Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, q = i % 2 ? 44 : 48; return (Math.cos(a) * q).toFixed(1) + "," + (Math.sin(a) * q).toFixed(1); }).join(" ")}" fill="${T.seal}"/><circle r="31" fill="none" stroke="${T.sealInk}" stroke-width="3"/><g stroke="${T.sealInk}" stroke-width="4" stroke-linecap="round" transform="scale(.42)">${flakeLines(50)}</g>`;
+$("flakeG").innerHTML = flakeLines(44);
+$("coverBack").innerHTML = `<svg viewBox="0 0 300 420"><g transform="translate(110,160)">${$("stamp").innerHTML.replace('stroke="var(--env)"', 'stroke="#d9cfbf"')}</g></svg>`;
+
+const FIXED = "";
+function nameFromHash() {
+  if (FIXED && !FIXED.startsWith("__")) return FIXED;
+  const h = decodeURIComponent(location.hash.slice(1)).trim();
+  if (!h) return T.defaultName;
+  return h.split(/[-_\s]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+}
+function fillText() {
+  const n = nameFromHash();
+  $("toLine").textContent = T.to(n);
+  $("fromLine").textContent = T.from;
+  $("greet").textContent = T.greet(n);
+  $("msg").innerHTML = T.msg.map(p => `<p>${esc(p)}</p>`).join("");
+  $("sign").innerHTML = `${esc(T.signoff)}<b>${esc(T.name)}</b>${T.extra ? `<small>${esc(T.extra)}</small>` : ""}`;
+}
+fillText();
+addEventListener("hashchange", fillText);
+
+const root = document.documentElement, env = $("env"), card = $("card"), stage = $("stage"), hint = $("hint"), replay = $("replay"), envwrap = $("envwrap");
+function size() {
+  const vw = innerWidth, vh = innerHeight;
+  const W = Math.min(440, vw * .9);
+  const cw = Math.min(320, vw * .84, vh * .74 / 1.4), ch = cw * 1.4, s = W * .74 / cw;
+  root.style.setProperty("--cw", cw + "px");
+  root.style.setProperty("--ch", ch + "px");
+  root.style.setProperty("--s", s);
+  root.style.setProperty("--slide", (ch * s * .62) + "px");
+  const narrow = vw < cw * 2 + 48;
+  card.classList.toggle("narrow", narrow);
+  card.classList.toggle("spread", !narrow);
+}
+size();
+const ro = new ResizeObserver(size); ro.observe(document.body);
+
+let step = 0, timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+function openEnvelope() {
+  if (step !== 0) return;
+  step = 1; hint.classList.add("hide");
+  env.classList.add("flipping");
+  later(() => env.classList.add("showback"), 350);
+  later(() => { env.classList.remove("flipping"); env.classList.add("open"); }, 750);
+  later(() => env.classList.add("slid"), 1500);
+  later(freeCard, 2650);
+}
+function freeCard() {
+  const r = card.getBoundingClientRect();
+  card.style.transition = "none";
+  stage.appendChild(card);
+  card.classList.add("free");
+  const r2 = card.getBoundingClientRect();
+  card.style.transformOrigin = "0 0";
+  card.style.transform = `translate(${r.left - r2.left}px,${r.top - r2.top}px) scale(${r.width / r2.width})`;
+  card.offsetWidth;
+  card.style.transition = "transform 1s cubic-bezier(.3,.8,.3,1)";
+  card.style.transform = "";
+  envwrap.classList.add("gone");
+  later(() => {
+    card.style.transition = ""; card.style.transformOrigin = "";
+    card.classList.add("ready"); card.tabIndex = 0; card.focus({ preventScroll: true });
+    step = 2; hint.textContent = "Tap the card to open it"; hint.classList.remove("hide");
+  }, 1100);
+}
+function openCard() {
+  if (step !== 2) return;
+  step = 3; hint.classList.add("hide");
+  card.classList.remove("ready"); card.classList.add("opened");
+  startSnow();
+  later(() => replay.classList.add("show"), 1800);
+}
+function reset() {
+  timers.forEach(clearTimeout); timers = [];
+  stopSnow();
+  replay.classList.remove("show");
+  card.className = "card"; card.removeAttribute("style"); card.tabIndex = -1;
+  $("cardwrap").appendChild(card);
+  env.className = "env";
+  envwrap.classList.remove("gone");
+  envwrap.style.animation = "none"; envwrap.offsetWidth; envwrap.style.animation = "";
+  size();
+  step = 0; hint.textContent = "Tap the envelope to open"; hint.classList.remove("hide");
+}
+const keyed = fn => e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } };
+env.addEventListener("click", openEnvelope); env.addEventListener("keydown", keyed(openEnvelope));
+card.addEventListener("click", e => { e.stopPropagation(); openCard(); }); card.addEventListener("keydown", keyed(openCard));
+replay.addEventListener("click", reset);
+
+const cv = $("snow"), ctx = cv.getContext("2d");
+let flakes = [], raf = 0, dpr = 1;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fit() { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
+function spawn(initial) {
+  const r = 1.5 + Math.random() * (Math.random() < .3 ? 7 : 3);
+  return { x: initial ? Math.random() * innerWidth * 1.2 - innerWidth * .3 : -20 - Math.random() * innerWidth * .4, y: initial ? -Math.random() * innerHeight : Math.random() * innerHeight * .9 - innerHeight * .2, r, vx: (calm ? .3 : .7 + Math.random() * 1.3) * (r / 5 + .5), vy: (calm ? .3 : .5 + Math.random() * 1.1), ph: Math.random() * 6.28, rot: Math.random() * 6.28 };
+}
+function drawFlake(f) {
+  ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+  if (f.r < 4) { ctx.beginPath(); ctx.arc(0, 0, f.r * .7, 0, 6.29); ctx.fill(); }
+  else { ctx.lineWidth = Math.max(1, f.r / 6); ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * f.r, Math.sin(a) * f.r); const bx = Math.cos(a) * f.r * .55, by = Math.sin(a) * f.r * .55; for (const d of [-.6, .6]) { ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a + d) * f.r * .32, by + Math.sin(a + d) * f.r * .32); } } ctx.stroke(); }
+  ctx.restore();
+}
+function tick(t) {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+  ctx.fillStyle = ctx.strokeStyle = T.snow; ctx.lineCap = "round";
+  for (const f of flakes) {
+    f.x += f.vx + Math.sin(t / 900 + f.ph) * .4; f.y += f.vy; f.rot += .004;
+    if (f.x > innerWidth + 20 || f.y > innerHeight + 20) Object.assign(f, spawn(false));
+    ctx.globalAlpha = .55 + f.r / 20; drawFlake(f);
+  }
+  raf = requestAnimationFrame(tick);
+}
+function startSnow() { fit(); flakes = Array.from({ length: calm ? 30 : 95 }, () => spawn(true)); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+function stopSnow() { cancelAnimationFrame(raf); ctx.clearRect(0, 0, cv.width, cv.height); flakes = []; }
+addEventListener("resize", () => { if (flakes.length) fit(); });
+}
+</script>
+</body>
+</html>
