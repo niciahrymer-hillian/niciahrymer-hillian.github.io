@@ -261,7 +261,7 @@ $("seal").innerHTML = `<polygon points="${Array.from({ length: 16 }, (_, i) => {
 $("flakeG").innerHTML = flakeLines(44);
 $("coverBack").innerHTML = `<svg viewBox="0 0 300 420"><g transform="translate(110,160)">${$("stamp").innerHTML.replace('stroke="var(--env)"', 'stroke="#d9cfbf"')}</g></svg>`;
 
-const FIXED = "Our Family";
+const FIXED = "Family";
 function nameFromHash() {
   if (FIXED && !FIXED.startsWith("__")) return FIXED;
   const h = decodeURIComponent(location.hash.slice(1)).trim();
